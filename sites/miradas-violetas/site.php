@@ -21,6 +21,8 @@ return [
         'miradasvioletas.es',
     ],
 
+    'enabled' => config('sites.enabled.miradas-violetas', true),
+
     'colors' => [
         'primary' => '#7e22ce',
         'secondary' => '#db2777',

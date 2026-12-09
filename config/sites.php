@@ -16,6 +16,22 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Sitios habilitados
+    |--------------------------------------------------------------------------
+    |
+    | Cada sitio puede habilitarse o deshabilitarse por entorno. Estos valores
+    | se consumen desde site.php mediante config(), por lo que son compatibles
+    | con la caché de configuración de Laravel.
+    |
+    */
+
+    'enabled' => [
+        'caudete-se-mueve' => env('SITE_CAUDETE_SE_MUEVE_ENABLED', true),
+        'miradas-violetas' => env('SITE_MIRADAS_VIOLETAS_ENABLED', true),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Sitio por defecto
     |--------------------------------------------------------------------------
     |

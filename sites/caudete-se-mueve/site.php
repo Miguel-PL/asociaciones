@@ -14,12 +14,14 @@ return [
     /*
     | Dominios que sirven este sitio. El primero es el principal.
     | En desarrollo se usan los dominios .test de Herd.
-    | PENDIENTE: caudetese-mueve.es es provisional hasta confirmar el real.
     */
     'domains' => [
         'caudete-se-mueve.test',
-        'caudetese-mueve.es',
+        'caudetesemueve.es',
+        'www.caudetesemueve.es',
     ],
+
+    'enabled' => config('sites.enabled.caudete-se-mueve', true),
 
     'colors' => [
         'primary' => '#176b2c',

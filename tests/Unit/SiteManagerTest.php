@@ -102,6 +102,49 @@ class SiteManagerTest extends TestCase
         $this->assertArrayNotHasKey('deshabilitado', app(SiteManager::class)->enabled());
     }
 
+    public function test_site_enablement_comes_from_configuration(): void
+    {
+        config([
+            'sites.path' => dirname(__DIR__, 2).'/sites',
+            'sites.enabled.caudete-se-mueve' => true,
+            'sites.enabled.miradas-violetas' => true,
+        ]);
+
+        $sites = app(SiteManager::class);
+        $sites->flush();
+
+        $this->assertTrue($sites->get('caudete-se-mueve')?->enabled);
+        $this->assertTrue($sites->get('miradas-violetas')?->enabled);
+        $this->assertArrayHasKey('caudete-se-mueve', $sites->enabled());
+        $this->assertArrayHasKey('miradas-violetas', $sites->enabled());
+
+        config(['sites.enabled.miradas-violetas' => false]);
+        $sites->flush();
+
+        $this->assertArrayHasKey('caudete-se-mueve', $sites->enabled());
+        $this->assertArrayNotHasKey('miradas-violetas', $sites->enabled());
+        $this->assertNull($sites->resolveBySlug('miradas-violetas'));
+    }
+
+    public function test_it_resolves_all_caudete_domain_variants(): void
+    {
+        config([
+            'sites.path' => dirname(__DIR__, 2).'/sites',
+            'sites.enabled.caudete-se-mueve' => true,
+        ]);
+
+        $sites = app(SiteManager::class);
+        $sites->flush();
+
+        foreach ([
+            'caudete-se-mueve.test',
+            'caudetesemueve.es',
+            'www.caudetesemueve.es',
+        ] as $host) {
+            $this->assertSame('caudete-se-mueve', $sites->resolveByHost($host)?->slug);
+        }
+    }
+
     public function test_it_falls_back_to_the_configured_default(): void
     {
         $this->useFixtures();
