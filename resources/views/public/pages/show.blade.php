@@ -25,7 +25,7 @@
             'number' => '01',
             'title' => 'Ayuda Humanitaria y Cooperación Internacional',
             'intro' => 'Llevamos la solidaridad de nuestro municipio a los lugares más golpeados por las crisis humanitarias y los conflictos bélicos.',
-            'image' => 'que-hacemos/caudete-carga-ayuda-humanitaria.jpg',
+            'image' => 'que-hacemos/Collage de voluntariado y ayuda humanitaria.png',
             'alt' => 'Voluntariado carga material de ayuda humanitaria en un camión.',
             'caption' => 'Preparación y envío de ayuda humanitaria.',
             'activities' => [
@@ -38,7 +38,7 @@
             'number' => '02',
             'title' => 'Acción Social y Red de Distribución Local',
             'intro' => 'Ninguna crisis nos es ajena. Trabajamos estrechamente con el tejido asociativo de nuestro municipio para mitigar la vulnerabilidad en nuestro entorno más cercano.',
-            'image' => 'que-hacemos/caudete-grupo-con-donacion.jpg',
+            'image' => 'que-hacemos/Collage de logística solidaria y voluntariado.png',
             'alt' => 'Vecinas y voluntariado junto a una donación recogida en Caudete.',
             'caption' => 'Redes vecinales de recogida y apoyo local.',
             'activities' => [
@@ -50,9 +50,9 @@
             'number' => '03',
             'title' => 'Movilidad Solidaria y Economía Circular',
             'intro' => 'Creemos en una solidaridad sostenible que proteja el medioambiente a la vez que dota de autonomía a las personas.',
-            'placeholder' => 'bicycle',
-            'placeholder_label' => 'Fotografía pendiente: taller solidario de bicicletas.',
-            'placeholder_caption' => 'Taller solidario de bicicletas',
+            'image' => 'que-hacemos/caudete-bicicletas.png',
+            'alt' => 'Bicicletas del taller solidario preparadas para su puesta a punto.',
+            'caption' => 'Taller solidario de bicicletas.',
             'activities' => [
                 ['title' => 'Taller solidario de bicicletas:', 'description' => 'Recogemos bicicletas donadas por la ciudadanía y colectivos de la comarca para proceder a su completa reparación técnica y puesta a punto.'],
                 ['title' => 'Autonomía para colectivos vulnerables:', 'description' => 'Entregamos estas bicicletas a trabajadores temporeros, personas migrantes en periodos formativos y colectivos vulnerables de la provincia, transformando el reciclaje material en una herramienta directa de transporte digno, inserción y libertad de movimiento.'],
@@ -62,9 +62,9 @@
             'number' => '04',
             'title' => 'Educación en Valores y Sensibilización Comunitaria',
             'intro' => 'Para construir un futuro sin injusticias, es imprescindible formar y conmover a las generaciones del presente.',
-            'placeholder' => 'education',
-            'placeholder_label' => 'Fotografía pendiente: jornada educativa o taller escolar.',
-            'placeholder_caption' => 'Jornada educativa o taller escolar',
+            'image' => 'que-hacemos/caudete-taller-infatil-jardineria.png',
+            'alt' => 'Participantes en un taller infantil de jardinería.',
+            'caption' => 'Taller infantil de jardinería.',
             'activities' => [
                 ['title' => 'Jornadas y talleres escolares:', 'description' => 'Entramos en las aulas de los centros educativos de Caudete para realizar dinámicas pedagógicas, charlas de concienciación y recreaciones didácticas orientadas a acercar la realidad de los campos de refugiados a los más jóvenes.'],
                 ['title' => 'Implicación de la comunidad educativa:', 'description' => 'Involucramos activamente al alumnado, profesorado y familias en campañas de recogida escolar y en la preparación de la logística de los envíos humanitarios.'],
@@ -75,9 +75,9 @@
             'number' => '05',
             'title' => 'Movilizaciones por la Paz y los Derechos Humanos',
             'intro' => 'La asistencia material no es suficiente si no señalamos las causas de la injusticia. Combinamos la ayuda humanitaria con el activismo político y social.',
-            'placeholder' => 'peace',
-            'placeholder_label' => 'Fotografía pendiente: concentración o movilización ciudadana por la paz.',
-            'placeholder_caption' => 'Concentración ciudadana por la paz',
+            'image' => 'que-hacemos/cauedete-refugiados.png',
+            'alt' => 'Personas refugiadas en una movilización por la paz y los derechos humanos.',
+            'caption' => 'Movilización por la paz y los derechos humanos.',
             'activities' => [
                 ['title' => 'Concentraciones ciudadanas:', 'description' => 'Convocamos movilizaciones públicas y pacíficas de manera regular en nuestro municipio para clamar por la paz, exigir el fin de los conflictos armados y denunciar los genocidios y las crisis internacionales.'],
                 ['title' => 'Espacios de debate y conferencias:', 'description' => 'Organizamos mesas asociativas comarcales, ponencias informativas y charlas abiertas al público para analizar las misiones de derechos humanos internacionales y buscar soluciones conjuntas.'],
@@ -87,9 +87,9 @@
             'number' => '06',
             'title' => 'Dinamización Cultural y Concienciación Social',
             'intro' => 'Utilizamos la cultura y el encuentro comunitario como un puente derribar prejuicios, sembrar empatía y fomentar la convivencia.',
-            'placeholder' => 'culture',
-            'placeholder_label' => 'Fotografía pendiente: actividad cultural o evento solidario de convivencia.',
-            'placeholder_caption' => 'Actividad cultural o evento solidario',
+            'image' => 'que-hacemos/caudete-voluntariado-comunitario.png',
+            'alt' => 'Voluntariado comunitario durante una actividad solidaria en Caudete.',
+            'caption' => 'Voluntariado comunitario y convivencia.',
             'activities' => [
                 ['title' => 'Cultura social y comunitaria:', 'description' => 'Impulsamos y damos soporte técnico a representaciones teatrales, proyecciones de documentales y cinefórum protagonizados o enfocados en las vivencias de personas migrantes y refugiadas.'],
                 ['title' => 'Eventos solidarios de convivencia:', 'description' => 'Organizamos jornadas gastronómicas, mercadillos solidarios, eventos de ocio y ferias asociativas para recaudar fondos, visibilizar causas globales y estrechar los lazos vecinales en Caudete.'],
@@ -113,7 +113,7 @@
                     <p class="about-continuation">Trabajamos de forma independiente, asamblearia y transparente, tejiendo redes de apoyo mutuo que conectan la solidaridad de nuestro pueblo con realidades complejas, tanto a la vuelta de la esquina como más allá de nuestras fronteras.</p>
                 </div>
 
-                @if ($image = $site->asset('quienes-somos/caudete-grupo-voluntarios.webp'))
+                @if ($image = $site->asset('quienes-somos/Collage de voluntariado Caudete Se Mueve.png'))
                     <figure class="about-hero-photo">
                         <img src="{{ $image }}" alt="Voluntarias y voluntarios de Caudete Se Mueve colaboran en la entrega de ayuda humanitaria" fetchpriority="high">
                     </figure>
@@ -266,7 +266,7 @@
                     <p class="work-intro">En Caudete Se Mueve canalizamos la energía solidaria de la ciudadanía a través de diversas áreas de intervención. Creemos que la transformación social requiere tanto de la acción material inmediata como de la denuncia pública y la educación a largo plazo. Nuestras principales líneas de trabajo son:</p>
                 </div>
 
-                @if ($image = $site->asset('que-hacemos/caudete-recogida-estufas-dana.webp'))
+                @if ($image = $site->asset('que-hacemos/Collage de voluntariado y ayuda comunitaria.png'))
                     <figure class="work-hero-media">
                         <img src="{{ $image }}" alt="Voluntarias de Caudete Se Mueve entregan una estufa donada durante una recogida solidaria" fetchpriority="high">
                         <figcaption>La solidaridad de Caudete se convierte en ayuda concreta.</figcaption>

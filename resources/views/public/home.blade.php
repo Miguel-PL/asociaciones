@@ -19,11 +19,37 @@
             </div>
         </div>
         <figure class="home-hero-art">
-            <div class="home-art-orbit">
-                <div class="home-art-image-frame">
-                    <img src="{{ $site->asset($site->logo) }}" alt="Logotipo de Caudete Se Mueve" fetchpriority="high">
+            @if ($site->slug === 'caudete-se-mueve')
+                @if (count($heroCarouselImages) > 0)
+                    <div class="home-hero-carousel" role="group" data-hero-carousel data-slides="{{ json_encode($heroCarouselImages, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) }}" aria-label="Fotografías de Caudete Se Mueve" aria-roledescription="carrusel">
+                        <div class="home-carousel-stage">
+                            <img class="home-carousel-image is-active" src="{{ $heroCarouselImages[0]['src'] }}" alt="{{ $heroCarouselImages[0]['alt'] }}" fetchpriority="high" decoding="async">
+                            <img class="home-carousel-image" alt="" aria-hidden="true" decoding="async">
+                        </div>
+                        @if (count($heroCarouselImages) > 1)
+                            <button class="home-carousel-arrow home-carousel-previous" type="button" aria-label="Fotografía anterior"><span aria-hidden="true">‹</span></button>
+                            <button class="home-carousel-arrow home-carousel-next" type="button" aria-label="Fotografía siguiente"><span aria-hidden="true">›</span></button>
+                            <div class="home-carousel-indicators" aria-label="Seleccionar fotografía">
+                                @foreach ($heroCarouselImages as $index => $image)
+                                    <button class="home-carousel-indicator{{ $index === 0 ? ' is-active' : '' }}" type="button" aria-label="Mostrar fotografía {{ $index + 1 }}" aria-current="{{ $index === 0 ? 'true' : 'false' }}"></button>
+                                @endforeach
+                            </div>
+                            <span class="visually-hidden" data-carousel-status aria-live="polite"></span>
+                        @endif
+                    </div>
+                @else
+                    <div class="home-carousel-fallback" role="img" aria-label="Caudete Se Mueve, comunidad y solidaridad">
+                        <span class="home-carousel-fallback-mark" aria-hidden="true">✳</span>
+                        <span>Una comunidad<br>que se mueve</span>
+                    </div>
+                @endif
+            @else
+                <div class="home-art-orbit">
+                    <div class="home-art-image-frame">
+                        <img src="{{ $site->asset($site->logo) }}" alt="Logotipo de {{ $site->name }}" fetchpriority="high">
+                    </div>
                 </div>
-            </div>
+            @endif
         </figure>
         <a class="hero-scroll" href="#actualidad"><span></span> Sigue explorando</a>
     </section>
