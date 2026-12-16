@@ -434,7 +434,7 @@
                 </div>
                 <div class="donations-contact-details">
                     <p><span class="donations-contact-label">Punto de encuentro/Almacén</span><span>C. Isaac Peral, 10, 02660 Caudete, Albacete</span></p>
-                    <p><span class="donations-contact-label">Correo electrónico</span><a href="mailto:laemi_61@hotmail.com">laemi_61@hotmail.com</a></p>
+                    <p><span class="donations-contact-label">Correo electrónico</span><a href="mailto:hola@caudetesemueve.es">hola@caudetesemueve.es</a></p>
                     <div class="donations-social"><span class="donations-contact-label">Redes Sociales</span><a href="https://www.facebook.com/caudetemueve" target="_blank" rel="noopener noreferrer">Facebook <span aria-hidden="true">↗</span></a><a href="https://www.instagram.com/caudetesemueve/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a></div>
                 </div>
             </section>
@@ -497,7 +497,7 @@
                     <p>Denominación: Plataforma ciudadana Caudete se Mueve</p>
                     <p>NIF / CIF: G 02592145</p>
                     <p>Domicilio: C. del Alcalde Luis Pascual, 1, 02660 Caudete, Albacete</p>
-                    <p>Correo electrónico de contacto <a href="mailto:laemi_61@hotmail.com">laemi_61@hotmail.com</a></p>
+                    <p>Correo electrónico de contacto <a href="mailto:hola@caudetesemueve.es">hola@caudetesemueve.es</a></p>
                     <p>Datos registrales: Inscrita en el Registro de Asociaciones de Castilla-La Mancha con el número 28862</p>
                 </section>
 
@@ -531,7 +531,7 @@
                     <p><strong>Identidad:</strong> Plataforma Ciudadana Caudete se Mueve</p>
                     <p><strong>NIF / CIF:</strong> G02592145</p>
                     <p><strong>Dirección:</strong> C. del Alcalde Luis Pascual, 1, 02660 Caudete, Albacete</p>
-                    <p><strong>Correo electrónico:</strong> <a href="mailto:laemi_61@hotmail.com">laemi_61@hotmail.com</a></p>
+                    <p><strong>Correo electrónico:</strong> <a href="mailto:hola@caudetesemueve.es">hola@caudetesemueve.es</a></p>
                 </section>
 
                 <section aria-labelledby="privacy-purpose">
@@ -562,7 +562,7 @@
 
                 <section aria-labelledby="privacy-rights">
                     <h2 id="privacy-rights">6. Derechos de los usuarios</h2>
-                    <p>Cualquier persona tiene derecho a obtener confirmación sobre si estamos tratando sus datos personales. Asimismo, tienes derecho a acceder a tus datos, solicitar la rectificación de los datos inexactos o solicitar su supresión cuando, entre otros motivos, ya no sean necesarios. Puedes ejercer estos derechos enviando un correo electrónico a <a href="mailto:laemi_61@hotmail.com">laemi_61@hotmail.com</a> indicando en el asunto "Protección de Datos".</p>
+                    <p>Cualquier persona tiene derecho a obtener confirmación sobre si estamos tratando sus datos personales. Asimismo, tienes derecho a acceder a tus datos, solicitar la rectificación de los datos inexactos o solicitar su supresión cuando, entre otros motivos, ya no sean necesarios. Puedes ejercer estos derechos enviando un correo electrónico a <a href="mailto:hola@caudetesemueve.es">hola@caudetesemueve.es</a> indicando en el asunto "Protección de Datos".</p>
                 </section>
             </div>
         </article>

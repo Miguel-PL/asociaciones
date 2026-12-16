@@ -70,7 +70,7 @@ class SiteContentSeeder extends Seeder
                     'title' => 'Política de privacidad',
                     'meta_description' => 'Qué datos tratamos en Caudete Se Mueve y con qué finalidad.',
                     'body' => "No tratamos datos personales más allá de los imprescindibles para gestionar las actividades que organizamos.\n\n"
-                        .'Puedes ejercer tus derechos de acceso, rectificación y supresión escribiendo a hola@caudetese-mueve.es.',
+                        .'Puedes ejercer tus derechos de acceso, rectificación y supresión escribiendo a hola@caudetesemueve.es.',
                 ],
             ],
             'posts' => [

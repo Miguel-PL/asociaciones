@@ -40,7 +40,7 @@ return [
 
     // PENDIENTE: datos de contacto de relleno hasta confirmar los reales.
     'contact' => [
-        'email' => 'hola@caudetese-mueve.es',
+        'email' => 'hola@caudetesemueve.es',
         'phone' => '+34 600 000 000',
         'address' => 'Plaza Mayor, Caudete',
     ],
