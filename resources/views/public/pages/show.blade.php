@@ -38,7 +38,7 @@
             'number' => '02',
             'title' => 'Acción Social y Red de Distribución Local',
             'intro' => 'Ninguna crisis nos es ajena. Trabajamos estrechamente con el tejido asociativo de nuestro municipio para mitigar la vulnerabilidad en nuestro entorno más cercano.',
-            'image' => 'que-hacemos/Collage de logística solidaria y voluntariado.png',
+            'image' => 'que-hacemos/ayuda-local.png',
             'alt' => 'Vecinas y voluntariado junto a una donación recogida en Caudete.',
             'caption' => 'Redes vecinales de recogida y apoyo local.',
             'activities' => [
@@ -282,10 +282,15 @@
                                 <img src="{{ $image }}" alt="{{ $area['alt'] }}" loading="lazy">
                                 <figcaption>{{ $area['caption'] }}</figcaption>
                             @else
-                                <div class="work-placeholder work-placeholder--{{ $area['placeholder'] }}" role="img" aria-label="{{ $area['placeholder_label'] }}">
+                                @php
+                                    $placeholder = $area['placeholder'] ?? 'default';
+                                    $placeholderLabel = $area['placeholder_label'] ?? ($area['title'] ?? '');
+                                    $placeholderCaption = $area['placeholder_caption'] ?? null;
+                                @endphp
+                                <div class="work-placeholder work-placeholder--{{ $placeholder }}" role="img" aria-label="{{ $placeholderLabel }}">
                                     <span class="work-placeholder-number" aria-hidden="true">{{ $area['number'] }}</span>
                                     <span class="work-placeholder-icon" aria-hidden="true">
-                                        @switch($area['placeholder'])
+                                        @switch($placeholder)
                                             @case('bicycle')
                                                 <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="44" r="10"/><circle cx="49" cy="44" r="10"/><path d="m15 44 12-20 10 20H15l8-13h17l9 13M24 24h8m9 0h5"/></svg>
                                                 @break
@@ -300,7 +305,9 @@
                                         @endswitch
                                     </span>
                                     <span class="work-placeholder-label">Fotografía pendiente</span>
-                                    <span class="work-placeholder-caption">{{ $area['placeholder_caption'] }}</span>
+                                    @if (filled($placeholderCaption))
+                                        <span class="work-placeholder-caption">{{ $placeholderCaption }}</span>
+                                    @endif
                                 </div>
                             @endif
                         </figure>

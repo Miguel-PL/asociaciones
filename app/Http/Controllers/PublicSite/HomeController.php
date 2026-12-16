@@ -19,6 +19,23 @@ class HomeController extends SiteController
      */
     protected const HIGHLIGHTS = 4;
 
+    /**
+     * Only the current set is published; files left by an incremental deploy
+     * must not reappear after their local names have been replaced.
+     *
+     * @var array<int, string>
+     */
+    private const HERO_CAROUSEL_IMAGES = [
+        'campanya-bicicletas.png',
+        'charla-insti.jpg',
+        'Collage-solidario-carrusel.png',
+        'mercadillo-solidario.jpg',
+        'solidaridad-distribucion.png',
+        'solifest.png',
+        'taller-inf.jpg',
+        'voluntariado-logistica.png',
+    ];
+
     public function __invoke(SiteManager $sites): View
     {
         $site = $this->site($sites);
@@ -57,25 +74,37 @@ class HomeController extends SiteController
             'webp' => 'image/webp',
         ];
 
-        foreach (File::files($directory) as $file) {
-            $extension = strtolower($file->getExtension());
+        foreach (self::HERO_CAROUSEL_IMAGES as $filename) {
+            $extension = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
 
             if (! isset($extensions[$extension])) {
                 continue;
             }
 
+            $path = $directory.DIRECTORY_SEPARATOR.$filename;
+
+            if (! File::exists($path)) {
+                continue;
+            }
+
             // Extension checks alone would admit corrupt files and non-images.
-            $imageInfo = @getimagesize($file->getPathname());
+            $imageInfo = @getimagesize($path);
 
             if ($imageInfo === false || ($imageInfo['mime'] ?? null) !== $extensions[$extension]) {
                 continue;
             }
 
-            $name = pathinfo($file->getFilename(), PATHINFO_FILENAME);
+            $name = pathinfo($filename, PATHINFO_FILENAME);
             $alt = str($name)->replace(['-', '_'], ' ')->squish()->toString();
 
+            $src = $site->asset('hero-carousel/'.$filename);
+
+            if ($src === null) {
+                continue;
+            }
+
             $images[] = [
-                'src' => asset('sites/'.$site->slug.'/assets/hero-carousel/'.$file->getFilename()),
+                'src' => $src,
                 'alt' => $alt !== '' ? $alt : 'Fotografía de Caudete Se Mueve',
             ];
         }

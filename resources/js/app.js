@@ -32,14 +32,13 @@ document.querySelectorAll('[data-hero-carousel]').forEach((carousel) => {
     const images = [...carousel.querySelectorAll('.home-carousel-image')];
     const indicators = [...carousel.querySelectorAll('.home-carousel-indicator')];
     const status = carousel.querySelector('[data-carousel-status]');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let order = slides.map((_, index) => index);
+    const failedSlides = new Set();
     let position = 0;
     let activeLayer = 0;
     let timer;
     let interactionTimer;
     let pausedForInteraction = false;
-    let pausedByHover = false;
     let pausedByFocus = false;
 
     const shuffle = (items) => {
@@ -59,9 +58,20 @@ document.querySelectorAll('[data-hero-carousel]').forEach((carousel) => {
         });
     };
 
-    const show = (nextPosition) => {
+    const show = (nextPosition, failedAttempts = 0) => {
+        let candidatePosition = nextPosition;
+        let skippedSlides = 0;
+
+        while (failedSlides.has(order[candidatePosition]) && skippedSlides < order.length) {
+            candidatePosition = (candidatePosition + 1) % order.length;
+            skippedSlides += 1;
+        }
+
+        if (skippedSlides === order.length) return;
+
         const nextLayer = 1 - activeLayer;
-        const slide = slides[order[nextPosition]];
+        const slideIndex = order[candidatePosition];
+        const slide = slides[slideIndex];
         const image = images[nextLayer];
 
         image.onload = () => {
@@ -71,7 +81,7 @@ document.querySelectorAll('[data-hero-carousel]').forEach((carousel) => {
             images[activeLayer].classList.remove('is-active');
             images[activeLayer].setAttribute('aria-hidden', 'true');
             image.removeAttribute('aria-hidden');
-            position = nextPosition;
+            position = candidatePosition;
             activeLayer = nextLayer;
             updateIndicators();
             if (status) status.textContent = `Fotografía ${position + 1} de ${slides.length}: ${slide.alt}`;
@@ -80,6 +90,18 @@ document.querySelectorAll('[data-hero-carousel]').forEach((carousel) => {
         image.onerror = () => {
             image.onload = null;
             image.onerror = null;
+            failedSlides.add(slideIndex);
+
+            // Una ruta estática ausente no debe detener el resto del carrusel.
+            if (failedAttempts + 1 < order.length) {
+                let followingPosition = (candidatePosition + 1) % order.length;
+
+                if (followingPosition === position) {
+                    followingPosition = (followingPosition + 1) % order.length;
+                }
+
+                show(followingPosition, failedAttempts + 1);
+            }
         };
         image.src = slide.src;
         image.alt = slide.alt;
@@ -88,6 +110,19 @@ document.querySelectorAll('[data-hero-carousel]').forEach((carousel) => {
         image.fetchPriority = 'low';
         if (image.complete && image.naturalWidth > 0) image.onload();
     };
+
+    const initialImage = images[activeLayer];
+    const handleInitialImageError = () => {
+        initialImage.onerror = null;
+        failedSlides.add(order[position]);
+
+        if (failedSlides.size < order.length) {
+            show((position + 1) % order.length, 1);
+        }
+    };
+
+    initialImage.onerror = handleInitialImageError;
+    if (initialImage.complete && initialImage.naturalWidth === 0) handleInitialImageError();
 
     const move = (direction) => {
         let nextPosition = position + direction;
@@ -107,7 +142,7 @@ document.querySelectorAll('[data-hero-carousel]').forEach((carousel) => {
 
     const schedule = () => {
         window.clearTimeout(timer);
-        if (reducedMotion || pausedForInteraction || pausedByHover || pausedByFocus) return;
+        if (failedSlides.size >= order.length - 1 || pausedForInteraction || pausedByFocus) return;
         timer = window.setTimeout(() => move(1), 6000);
     };
 
@@ -137,14 +172,6 @@ document.querySelectorAll('[data-hero-carousel]').forEach((carousel) => {
         schedule();
     }));
 
-    carousel.addEventListener('mouseenter', () => {
-        pausedByHover = true;
-        schedule();
-    });
-    carousel.addEventListener('mouseleave', () => {
-        pausedByHover = false;
-        schedule();
-    });
     carousel.addEventListener('focusin', () => {
         pausedByFocus = true;
         schedule();

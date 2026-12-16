@@ -5,14 +5,17 @@ portada de Caudete Se Mueve:
 
 `sites/caudete-se-mueve/assets/hero-carousel/`
 
-Se detectan automáticamente los archivos JPG, JPEG, PNG y WebP. Puedes añadir
-o retirar fotos copiando o borrando archivos aquí; no hace falta editar código
-ni subirlas al panel. Los archivos con otras extensiones y los archivos que no
-sean imágenes válidas se ignoran.
+El controlador `app/Http/Controllers/PublicSite/HomeController.php` publica
+únicamente los nombres incluidos en su lista `HERO_CAROUSEL_IMAGES`. Para
+añadir o retirar una fotografía, actualiza esa lista y despliega también el
+archivo correspondiente. Esta lista explícita evita que reaparezcan archivos
+antiguos que aún puedan quedar en el servidor después de una actualización.
+El controlador ignora los archivos ausentes, corruptos o con un formato que no
+coincida con su extensión.
 
 El texto alternativo se obtiene del nombre del archivo: usa nombres breves y
-descriptivos, por ejemplo `taller-de-bicicletas.jpg` o
-`voluntariado-en-caudete.webp`.
+descriptivos y sin espacios ni caracteres especiales, por ejemplo
+`taller-bicicletas.jpg` o `voluntariado-caudete.webp`.
 
 Se recomiendan imágenes de al menos 1200 px en su lado más largo. Las fotos y
 collages mantienen su proporción dentro del marco, así que se pueden usar

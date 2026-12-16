@@ -8,15 +8,14 @@ Esta carpeta contiene los recursos gráficos que se muestran en la página
 
 - **Imagen introductoria:** `Collage de voluntariado y ayuda comunitaria.png`.
 - **Área 01 · Ayuda humanitaria:** `Collage de voluntariado y ayuda humanitaria.png`.
-- **Área 02 · Acción social local:** `Collage de logística solidaria y voluntariado.png`.
+- **Área 02 · Acción social local:** `ayuda-local.png`.
 - **Área 03 · Movilidad y economía circular:** `caudete-bicicletas.png`.
 - **Área 04 · Educación y sensibilización:** `caudete-taller-infatil-jardineria.png`.
 - **Área 05 · Paz y derechos humanos:** `cauedete-refugiados.png`.
 - **Área 06 · Dinamización cultural y comunitaria:** `caudete-voluntariado-comunitario.png`.
 
-Los nombres se escriben aquí tal como están en disco; algunas grafías poco
-habituales forman parte de los nombres actuales y deben coincidir exactamente
-con las rutas de `resources/views/public/pages/show.blade.php`.
+Los nombres se escriben aquí tal como están en disco y deben coincidir
+exactamente con las rutas de `resources/views/public/pages/show.blade.php`.
 
 ## Mantenimiento
 

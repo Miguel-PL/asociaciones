@@ -87,6 +87,90 @@ class PublicSiteTest extends TestCase
             ->assertSee('Caudete Se Mueve');
     }
 
+    public function test_the_home_carousel_discovers_all_eight_renamed_images_with_valid_urls(): void
+    {
+        $expectedNames = [
+            'Collage-solidario-carrusel.png',
+            'campanya-bicicletas.png',
+            'charla-insti.jpg',
+            'mercadillo-solidario.jpg',
+            'solidaridad-distribucion.png',
+            'solifest.png',
+            'taller-inf.jpg',
+            'voluntariado-logistica.png',
+        ];
+        sort($expectedNames);
+
+        $carouselDirectory = Site::load('caudete-se-mueve')->assetsPath()
+            .DIRECTORY_SEPARATOR.'hero-carousel';
+        $actualNames = array_values(array_filter(
+            array_map('basename', glob($carouselDirectory.DIRECTORY_SEPARATOR.'*') ?: []),
+            fn (string $name): bool => in_array(strtolower(pathinfo($name, PATHINFO_EXTENSION)), ['jpg', 'jpeg', 'png', 'webp'], true),
+        ));
+        sort($actualNames);
+
+        $this->assertSame($expectedNames, $actualNames);
+
+        foreach ($expectedNames as $name) {
+            $this->assertNotFalse(getimagesize($carouselDirectory.DIRECTORY_SEPARATOR.$name));
+        }
+
+        $html = $this->visitar('caudete-se-mueve', '/')->assertOk()->getContent();
+        $this->assertSame(1, preg_match('/data-slides="([^"]+)"/', $html, $matches));
+
+        $slides = json_decode(
+            html_entity_decode($matches[1], ENT_QUOTES | ENT_HTML5),
+            true,
+            flags: JSON_THROW_ON_ERROR,
+        );
+
+        $this->assertCount(8, $slides);
+
+        $renderedNames = [];
+
+        foreach ($slides as $slide) {
+            $filename = rawurldecode(basename(parse_url($slide['src'], PHP_URL_PATH)));
+            $renderedNames[] = $filename;
+            $this->assertSame(
+                asset('sites/caudete-se-mueve/assets/hero-carousel/'.rawurlencode($filename)),
+                $slide['src'],
+            );
+            $this->assertStringNotContainsString(' ', $slide['src']);
+        }
+
+        sort($renderedNames);
+        $this->assertSame($expectedNames, $renderedNames);
+    }
+
+    public function test_the_work_page_resolves_the_area_two_local_aid_collage(): void
+    {
+        $site = Site::load('caudete-se-mueve');
+        $assetPath = $site->assetsPath().DIRECTORY_SEPARATOR.'que-hacemos'
+            .DIRECTORY_SEPARATOR.'ayuda-local.png';
+
+        $this->assertFileExists($assetPath);
+
+        $this->activar('caudete-se-mueve');
+        $this->pagina('Qué hacemos', ['slug' => 'que-hacemos']);
+
+        $this->visitar('caudete-se-mueve', '/que-hacemos')
+            ->assertOk()
+            ->assertSee(asset('sites/caudete-se-mueve/assets/que-hacemos/ayuda-local.png'), false)
+            ->assertSee('alt="Vecinas y voluntariado junto a una donación recogida en Caudete."', false)
+            ->assertDontSee('Fotografía pendiente');
+    }
+
+    public function test_site_asset_urls_encode_each_path_segment_and_use_forward_slashes(): void
+    {
+        $site = Site::load('caudete-se-mueve');
+        $filename = 'Collage de voluntariado Caudete Se Mueve.png';
+
+        $this->assertSame(
+            asset('sites/caudete-se-mueve/assets/quienes-somos/Collage%20de%20voluntariado%20Caudete%20Se%20Mueve.png'),
+            $site->asset('quienes-somos/'.$filename),
+        );
+    }
+
     public function test_each_domain_serves_its_own_site(): void
     {
         $this->visitar('caudete-se-mueve', '/')->assertSee('Caudete Se Mueve');
@@ -274,6 +358,36 @@ class PublicSiteTest extends TestCase
             ->assertOk()
             ->assertSee('Quiénes somos')
             ->assertSee('Cuerpo de la página.');
+    }
+
+    public function test_the_work_page_renders_a_safe_placeholder_when_an_asset_is_missing(): void
+    {
+        $site = new class('caudete-se-mueve', 'Caudete Se Mueve') extends Site
+        {
+            public function asset(?string $path): ?string
+            {
+                return null;
+            }
+        };
+
+        $html = view('public.pages.show', [
+            'site' => $site,
+            'page' => new Page([
+                'title' => 'Qué hacemos',
+                'slug' => 'que-hacemos',
+                'body' => '',
+            ]),
+            'pageLinks' => collect(),
+            'navPages' => collect(),
+            'footerContact' => ['title' => 'Contacto'],
+            'socialLinks' => [],
+            'legalLinks' => [],
+        ])->render();
+
+        $this->assertStringContainsString('work-placeholder--default', $html);
+        $this->assertStringContainsString('aria-label="Ayuda Humanitaria y Cooperación Internacional"', $html);
+        $this->assertStringContainsString('Fotografía pendiente', $html);
+        $this->assertStringNotContainsString('work-placeholder-caption', $html);
     }
 
     public function test_an_unpublished_page_is_not_reachable(): void

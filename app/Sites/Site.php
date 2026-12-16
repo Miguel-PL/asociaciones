@@ -140,14 +140,17 @@ class Site implements Arrayable
             return null;
         }
 
-        $relative = str_replace('/', DIRECTORY_SEPARATOR, ltrim($path, '/'));
-        $relative = preg_replace('#^assets'.preg_quote(DIRECTORY_SEPARATOR, '#').'#', '', $relative);
+        $relative = str_replace('\\', '/', ltrim($path, '/\\'));
+        $relative = preg_replace('#^assets/#', '', $relative);
+        $filesystemRelative = str_replace('/', DIRECTORY_SEPARATOR, $relative);
 
-        if (! File::exists($this->assetsPath().DIRECTORY_SEPARATOR.$relative)) {
+        if (! File::exists($this->assetsPath().DIRECTORY_SEPARATOR.$filesystemRelative)) {
             return null;
         }
 
-        return asset("sites/{$this->slug}/assets/{$relative}");
+        $encodedRelative = implode('/', array_map('rawurlencode', explode('/', $relative)));
+
+        return asset("sites/{$this->slug}/assets/{$encodedRelative}");
     }
 
     /**
