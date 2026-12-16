@@ -6,7 +6,7 @@ return [
 
     'tagline' => 'La asociación vecinal de Caudete',
 
-    'admin_email' => 'caudete@asociaciones.test',
+    'admin_email' => 'webcaudetesemueve@gmail.com',
 
     'description' => 'Caudete Se Mueve es la asociación vecinal de Caudete. '.
         'Trabajamos por el mundo con actividades, propuestas y participación.',
@@ -16,7 +16,6 @@ return [
     | En desarrollo se usan los dominios .test de Herd.
     */
     'domains' => [
-        'caudete-se-mueve.test',
         'caudetesemueve.es',
         'www.caudetesemueve.es',
     ],
@@ -38,18 +37,17 @@ return [
     // no puede ser el logo. Ver README.md para como se genera.
     'social_image' => 'assets/social.png',
 
-    // PENDIENTE: datos de contacto de relleno hasta confirmar los reales.
     'contact' => [
         'email' => 'hola@caudetesemueve.es',
-        'phone' => '+34 600 000 000',
-        'address' => 'Plaza Mayor, Caudete',
+        'phone' => '+34 644 15 48 52',
+        'address' => 'C. Isaac Peral, 10, 02660 Caudete, Albacete, España',
     ],
 
     // PENDIENTE: enlaces a redes sociales reales.
     'social' => [
-        'facebook' => 'https://facebook.com/',
-        'instagram' => 'https://instagram.com/',
-        'x' => 'https://x.com/',
+        'facebook' => 'https://www.facebook.com/caudetemueve/',
+        'instagram' => 'https://www.instagram.com/caudetesemueve/',
+        'x' => 'https://x.com/', // La asociación no tiene cuenta de Twitter, pero se deja el enlace por si acaso más adelante se crean una cuenta.
     ],
 
     /*
