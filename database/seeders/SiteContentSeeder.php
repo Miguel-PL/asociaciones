@@ -47,8 +47,8 @@ class SiteContentSeeder extends Seeder
                 [
                     'slug' => 'quienes-somos',
                     'title' => 'Quiénes somos',
-                    'meta_description' => 'Caudete Se Mueve es la asociación vecinal que trabaja por el barrio con actividades, propuestas y participación.',
-                    'body' => "Somos una asociación vecinal abierta a todo el barrio.\n\n"
+                    'meta_description' => 'Caudete Se Mueve es la plataforma ciudadana que trabaja por el barrio con actividades, propuestas y participación.',
+                    'body' => "Somos una plataforma ciudadana abierta a todo el barrio.\n\n"
                         .'Existimos para conocer los problemas concretos del entorno y para abrir canales de participación real, no solo consultiva.',
                 ],
                 [
@@ -62,15 +62,15 @@ class SiteContentSeeder extends Seeder
                     'slug' => 'aviso-legal',
                     'title' => 'Aviso legal',
                     'meta_description' => 'Aviso legal de Caudete Se Mueve.',
-                    'body' => "Este sitio está mantenido por la asociación vecinal Caudete Se Mueve.\n\n"
-                        .'Los contenidos publicados son responsabilidad de la asociación.',
+                    'body' => "Este sitio está mantenido por la plataforma ciudadana Caudete Se Mueve.\n\n"
+                        .'Los contenidos publicados son responsabilidad de la plataforma.',
                 ],
                 [
                     'slug' => 'privacidad',
                     'title' => 'Política de privacidad',
                     'meta_description' => 'Qué datos tratamos en Caudete Se Mueve y con qué finalidad.',
                     'body' => "No tratamos datos personales más allá de los imprescindibles para gestionar las actividades que organizamos.\n\n"
-                        .'Puedes ejercer tus derechos de acceso, rectificación y supresión escribiendo a hola@caudetesemueve.es.',
+                        .'Puedes ejercer tus derechos de acceso, rectificación y supresión escribiendo a caudetesemueveab@gmail.com.',
                 ],
             ],
             'posts' => [

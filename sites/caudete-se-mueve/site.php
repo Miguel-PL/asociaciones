@@ -4,11 +4,11 @@ return [
 
     'name' => 'Caudete Se Mueve',
 
-    'tagline' => 'La asociación vecinal de Caudete',
+    'tagline' => 'Plataforma ciudadana',
 
     'admin_email' => 'webcaudetesemueve@gmail.com',
 
-    'description' => 'Caudete Se Mueve es la asociación vecinal de Caudete. '.
+    'description' => 'Caudete Se Mueve es la plataforma ciudadana de Caudete. '.
         'Trabajamos por el mundo con actividades, propuestas y participación.',
 
     /*
@@ -38,7 +38,7 @@ return [
     'social_image' => 'assets/social.png',
 
     'contact' => [
-        'email' => 'hola@caudetesemueve.es',
+        'email' => 'caudetesemueveab@gmail.com',
         'phone' => '+34 644 15 48 52',
         'address' => 'C. Isaac Peral, 10, 02660 Caudete, Albacete, España',
     ],

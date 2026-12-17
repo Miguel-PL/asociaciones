@@ -6,7 +6,7 @@
 @php
     $isCaudeteAboutPage = $site->slug === 'caudete-se-mueve'
         && $page->slug === 'quienes-somos'
-        && trim((string) $page->body) === "Somos una asociación vecinal abierta a todo el barrio.\n\nExistimos para conocer los problemas concretos del entorno y para abrir canales de participación real, no solo consultiva.";
+        && trim((string) $page->body) === "Somos una plataforma ciudadana abierta a todo el barrio.\n\nExistimos para conocer los problemas concretos del entorno y para abrir canales de participación real, no solo consultiva.";
 
     $isCaudeteWorkPage = $site->slug === 'caudete-se-mueve'
         && $page->slug === 'que-hacemos';
@@ -106,7 +106,7 @@
                     <p class="eyebrow"><span></span> Caudete Se Mueve</p>
                     <h1 id="about-title">{{ $page->title }}</h1>
 
-                    <p class="about-intro">Caudete Se Mueve somos un colectivo vecinal y una organización sin ánimo de lucro nacida de la inquietud y la solidaridad de los ciudadanos de Caudete (Albacete). Creemos firmemente que, ante las crisis humanitarias, la injusticia social y la vulnerabilidad, la ciudadanía no puede quedarse de brazos cruzados:</p>
+                    <p class="about-intro">Caudete Se Mueve somos una plataforma ciudadana y una organización sin ánimo de lucro nacida de la inquietud y la solidaridad de los ciudadanos de Caudete (Albacete). Creemos firmemente que, ante las crisis humanitarias, la injusticia social y la vulnerabilidad, la ciudadanía no puede quedarse de brazos cruzados:</p>
 
                     <p class="about-manifesto">debemos <span>movernos.</span></p>
 
@@ -441,7 +441,7 @@
                 </div>
                 <div class="donations-contact-details">
                     <p><span class="donations-contact-label">Punto de encuentro/Almacén</span><span>C. Isaac Peral, 10, 02660 Caudete, Albacete</span></p>
-                    <p><span class="donations-contact-label">Correo electrónico</span><a href="mailto:hola@caudetesemueve.es">hola@caudetesemueve.es</a></p>
+                    <p><span class="donations-contact-label">Correo electrónico</span><a href="mailto:caudetesemueveab@gmail.com">caudetesemueveab@gmail.com</a></p>
                     <div class="donations-social"><span class="donations-contact-label">Redes Sociales</span><a href="https://www.facebook.com/caudetemueve" target="_blank" rel="noopener noreferrer">Facebook <span aria-hidden="true">↗</span></a><a href="https://www.instagram.com/caudetesemueve/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a></div>
                 </div>
             </section>
@@ -504,7 +504,7 @@
                     <p>Denominación: Plataforma ciudadana Caudete se Mueve</p>
                     <p>NIF / CIF: G 02592145</p>
                     <p>Domicilio: C. del Alcalde Luis Pascual, 1, 02660 Caudete, Albacete</p>
-                    <p>Correo electrónico de contacto <a href="mailto:hola@caudetesemueve.es">hola@caudetesemueve.es</a></p>
+                    <p>Correo electrónico de contacto <a href="mailto:caudetesemueveab@gmail.com">caudetesemueveab@gmail.com</a></p>
                     <p>Datos registrales: Inscrita en el Registro de Asociaciones de Castilla-La Mancha con el número 28862</p>
                 </section>
 
@@ -538,7 +538,7 @@
                     <p><strong>Identidad:</strong> Plataforma Ciudadana Caudete se Mueve</p>
                     <p><strong>NIF / CIF:</strong> G02592145</p>
                     <p><strong>Dirección:</strong> C. del Alcalde Luis Pascual, 1, 02660 Caudete, Albacete</p>
-                    <p><strong>Correo electrónico:</strong> <a href="mailto:hola@caudetesemueve.es">hola@caudetesemueve.es</a></p>
+                    <p><strong>Correo electrónico:</strong> <a href="mailto:caudetesemueveab@gmail.com">caudetesemueveab@gmail.com</a></p>
                 </section>
 
                 <section aria-labelledby="privacy-purpose">
@@ -569,7 +569,7 @@
 
                 <section aria-labelledby="privacy-rights">
                     <h2 id="privacy-rights">6. Derechos de los usuarios</h2>
-                    <p>Cualquier persona tiene derecho a obtener confirmación sobre si estamos tratando sus datos personales. Asimismo, tienes derecho a acceder a tus datos, solicitar la rectificación de los datos inexactos o solicitar su supresión cuando, entre otros motivos, ya no sean necesarios. Puedes ejercer estos derechos enviando un correo electrónico a <a href="mailto:hola@caudetesemueve.es">hola@caudetesemueve.es</a> indicando en el asunto "Protección de Datos".</p>
+                    <p>Cualquier persona tiene derecho a obtener confirmación sobre si estamos tratando sus datos personales. Asimismo, tienes derecho a acceder a tus datos, solicitar la rectificación de los datos inexactos o solicitar su supresión cuando, entre otros motivos, ya no sean necesarios. Puedes ejercer estos derechos enviando un correo electrónico a <a href="mailto:caudetesemueveab@gmail.com">caudetesemueveab@gmail.com</a> indicando en el asunto "Protección de Datos".</p>
                 </section>
             </div>
         </article>
